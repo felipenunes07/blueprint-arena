@@ -1,0 +1,30 @@
+{
+  "name": "blueprint-arena",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.ts --prod",
+    "backup": "node --disable-warning=ExperimentalWarning server/backup.ts save",
+    "restore": "node --disable-warning=ExperimentalWarning server/backup.ts restore",
+    "feedback": "node --disable-warning=ExperimentalWarning server/feedback.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.1.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "wouter": "^3.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
