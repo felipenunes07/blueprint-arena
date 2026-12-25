@@ -13,6 +13,8 @@ Practice system design interviews by drawing an architecture, sending traffic th
 - **Convert** between the drawing and Mermaid flowcharts, in both directions.
 - **Learn** from 80 problems, each with a sample solution, and 27 short articles.
 
+![The landing page](docs/images/home.png)
+
 | Chaos | Mermaid |
 |---|---|
 | ![Choosing failures to switch on](docs/images/chaos.png) | ![A design next to its Mermaid code](docs/images/mermaid.png) |
