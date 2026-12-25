@@ -5,7 +5,7 @@ import { promisify } from "node:util";
 import { findProblem, parseSolution } from "../src/shared/library.ts";
 import { COMPONENTS } from "../src/shared/problems.ts";
 import { MAX_FEEDBACK } from "../src/shared/limits.ts";
-import { MAX_REPLICAS, scoreDesign, type Graph } from "../src/shared/score.ts";
+import { MAX_REPLICAS, scoreDesign, startingGraph, type Graph } from "../src/shared/score.ts";
 
 const hashPassword = promisify(scrypt) as (pw: string, salt: Buffer, len: number) => Promise<Buffer>;
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
@@ -161,7 +161,7 @@ export function createApi(dbPath: string, { https = false } = {}) {
       const sample = body.sample === true;
       const problem = findProblem(Number(body.problemId));
       if (!problem) throw new HttpError(404, "Problem not found.");
-      const graph: Graph = sample ? parseSolution(problem.solution) : { nodes: [{ id: "n1", type: "client", x: 80, y: 160, replicas: 1, note: "" }], edges: [] };
+      const graph: Graph = sample ? parseSolution(problem.solution) : startingGraph();
       const added = db.prepare("INSERT INTO designs (user_id, problem_id, graph, updated, sample) VALUES (?, ?, ?, ?, ?)").run(user.id, problem.id, JSON.stringify(graph), now(), Number(sample));
       return { id: Number(added.lastInsertRowid) };
     }

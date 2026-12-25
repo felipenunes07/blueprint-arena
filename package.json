@@ -3,9 +3,11 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": { "node": "24.x" },
   "scripts": {
     "dev": "node server/index.ts",
     "build": "tsc --noEmit && vite build",
+    "build:demo": "tsc --noEmit && vite build --mode demo --outDir dist-demo",
     "start": "node server/index.ts --prod",
     "backup": "node --disable-warning=ExperimentalWarning server/backup.ts save",
     "restore": "node --disable-warning=ExperimentalWarning server/backup.ts restore",

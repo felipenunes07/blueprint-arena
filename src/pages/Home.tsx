@@ -1,7 +1,9 @@
-import { ArrowRight, BookOpen, CircleCheck, Layers, PenTool, Shield, Users } from "lucide-react";
+import { ArrowRight, BookOpen, CircleCheck, Layers, PenTool, Play, Shield, Users, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { api, useAuth } from "../api.ts";
+import { api, DEMO, useAuth } from "../api.ts";
+import { ARTICLES } from "../shared/articles.ts";
+import { CHAOS } from "../shared/chaos.ts";
 import { PROBLEMS } from "../shared/library.ts";
 import { BRAND, Corners, Difficulty, Header, number, Tags } from "../ui.tsx";
 
@@ -13,7 +15,7 @@ const PLANS = [
 export function Home() {
   const { user } = useAuth();
   const [stats, setStats] = useState<{ users: number; designs: number }>();
-  useEffect(() => { api<{ users: number; designs: number }>("GET", "/stats").then(setStats, () => {}); }, []);
+  useEffect(() => { if (!DEMO) api<{ users: number; designs: number }>("GET", "/stats").then(setStats, () => {}); }, []);
   const start = user ? "/dashboard" : "/sign-up";
   const first = PROBLEMS[0]!;
   const featured = [1, 15, 3, 4, 5, 12].map((id) => PROBLEMS[id - 1]!);
@@ -31,6 +33,7 @@ export function Home() {
           <span className="pill framed">Free to use<Corners /></span>
           <h1>Ace your system design interview</h1>
           <p className="lead">Draw real architectures on a <strong>blueprint canvas</strong>, then send traffic through them and see what breaks.</p>
+          {DEMO && <p className="try"><Link href="/try" className="btn solid framed"><Play size={15} /> Try a live design<Corners /></Link><small>No sign-up. Your designs stay in this browser.</small></p>}
           <Link href={`/problems/${first.id}`} className="invite">
             <span className="blink"><i />Easy to start</span>
             <span><strong>Solve your first problem: {first.title}</strong><small>Draw it, check it, see what's missing.</small></span>
@@ -38,8 +41,13 @@ export function Home() {
           </Link>
           <div className="stats">
             <div><Layers size={16} /><span><b>{PROBLEMS.length}</b><small>Problems</small></span></div>
+            {DEMO ? <>
+              <div><Zap size={16} /><span><b>{Object.keys(CHAOS).length}</b><small>Failures to try</small></span></div>
+              <div><BookOpen size={16} /><span><b>{ARTICLES.length}</b><small>Articles</small></span></div>
+            </> : <>
             <div><Users size={16} /><span><b>{stats?.users || "New"}</b><small>{stats?.users === 1 ? "Learner" : "Learners"}</small></span></div>
             <div><PenTool size={16} /><span><b>{stats?.designs || "Blank"}</b><small>{stats?.designs ? "Designs started" : "Canvas ready"}</small></span></div>
+            </>}
           </div>
         </section>
 
@@ -61,7 +69,7 @@ export function Home() {
           </div>
         </section>
 
-        <section className="band">
+        {!DEMO && <section className="band">
           <div className="inner center">
             <p className="eyebrow">// Pricing</p>
             <h2>Start free. Upgrade later.</h2>
@@ -78,7 +86,7 @@ export function Home() {
               ))}
             </div>
           </div>
-        </section>
+        </section>}
 
         <section className="band">
           <div className="cta framed">

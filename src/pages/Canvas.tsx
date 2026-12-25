@@ -3,7 +3,7 @@ import "@xyflow/react/dist/style.css";
 import { ChevronDown, ChevronUp, CircleCheck, CircleX, Play, Square, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "wouter";
-import { api, messageOf } from "../api.ts";
+import { api, DEMO, messageOf } from "../api.ts";
 import { Feedback } from "../feedback.tsx";
 import { findArticle } from "../shared/articles.ts";
 import { findProblem } from "../shared/library.ts";
@@ -257,8 +257,8 @@ function Editor({ id, problem, initial, initialScore, sample }: { sample: boolea
               <ul className="checks">{result.checks.map((c) => <li key={c.label} className={c.passed ? "pass" : "fail"}>{c.passed ? <CircleCheck size={16} aria-label="Covered" /> : <CircleX size={16} aria-label="Missing" />}<span>{c.label}{!c.passed && <small>{c.hint}</small>}</span></li>)}</ul>
             </>
           ) : score !== null && <p>Last score: {score}/100</p>}
-          <h3>Something off?</h3><p>Tell us if a check, a number or this problem looks wrong.</p>
-          <Feedback />
+          {!DEMO && <><h3>Something off?</h3><p>Tell us if a check, a number or this problem looks wrong.</p>
+          <Feedback /></>}
         </Rail>
       </div>
     </div>

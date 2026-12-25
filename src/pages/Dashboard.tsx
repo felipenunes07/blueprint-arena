@@ -1,7 +1,7 @@
 import { ArrowRight, LogOut, Search, Trash2, Trophy } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { api, messageOf, useAuth } from "../api.ts";
+import { api, DEMO, messageOf, useAuth } from "../api.ts";
 import { Feedback } from "../feedback.tsx";
 import { findProblem, PROBLEMS } from "../shared/library.ts";
 import { Header } from "../ui.tsx";
@@ -15,7 +15,7 @@ export function Dashboard() {
   const [ranks, setRanks] = useState<Rank[]>();
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
-  const load = () => Promise.all([api<Design[]>("GET", "/designs").then(setDesigns), api<Rank[]>("GET", "/leaderboard").then(setRanks)]).catch((e) => setError(messageOf(e)));
+  const load = () => Promise.all([api<Design[]>("GET", "/designs").then(setDesigns), DEMO ? null : api<Rank[]>("GET", "/leaderboard").then(setRanks)]).catch((e) => setError(messageOf(e)));
   useEffect(() => { void load(); }, []);
   // Opening a sample solution isn't solving the problem.
   const own = (designs ?? []).filter((d) => !d.sample);
@@ -36,8 +36,8 @@ export function Dashboard() {
     <>
       <Header eyebrow={user?.email} title="Dashboard">
         <Link href="/problems" className="btn solid small">New design</Link>
-        <Feedback />
-        <button className="btn ghost" onClick={signOut}><LogOut size={14} /> Sign out</button>
+        {!DEMO && <><Feedback />
+        <button className="btn ghost" onClick={signOut}><LogOut size={14} /> Sign out</button></>}
       </Header>
       <main className="page medium">
         {error && <p className="error dark" role="alert">{error}</p>}
@@ -48,7 +48,7 @@ export function Dashboard() {
               <div><small>Average score</small><b>{scored.length ? Math.round(scored.reduce((a, b) => a + b, 0) / scored.length) : "–"}</b></div>
               <div><small>Problems solved</small><b>{solved} of {PROBLEMS.length}</b></div>
             </div>
-            <div className="dash">
+            <div className={DEMO ? "dash single" : "dash"}>
             <section>
             <div className="dash-head"><h2>Your designs</h2><small role="status">{shown.length === designs.length ? `${designs.length} total` : `${shown.length} of ${designs.length}`}</small></div>
             {designs.length > 0 && <label className="search"><Search size={14} /><input type="search" aria-label="Search your designs" placeholder="Search by problem title…" value={query} onChange={(e) => setQuery(e.target.value)} /></label>}
@@ -64,7 +64,7 @@ export function Dashboard() {
               ))}
             </div>
             </section>
-            <section>
+            {!DEMO && <section>
               <div className="dash-head"><h2>Leaderboard</h2><Trophy size={16} color="#fbbf24" aria-hidden="true" /></div>
               <ol className="ranks">
                 {ranks?.map((r, i) => (
@@ -73,7 +73,7 @@ export function Dashboard() {
                 {ranks && !ranks.some((r) => r.you) && <li className="hint">Check a design of your own to join the ranking.</li>}
               </ol>
               <p className="ranks-note">Points add up your score on each problem. Sample solutions don't count.</p>
-            </section>
+            </section>}
             </div>
           </>
         )}

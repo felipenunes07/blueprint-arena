@@ -65,6 +65,9 @@ header { display:flex; align-items:center; justify-content:space-between; gap:12
 .row.design { padding-right:14px; } .row.design a { flex:1; min-width:0; display:flex; align-items:center; gap:16px; }
 .feedback { width:min(440px,calc(100vw - 32px)); padding:0; border:1px solid var(--line); border-radius:12px; background:var(--navy); color:#fff; box-shadow:0 20px 60px rgba(0,0,0,.45); } .feedback::backdrop { background:rgba(5,16,45,.65); } .feedback-body { display:grid; gap:12px; padding:22px; font-size:14px; } .feedback h2 { font-size:19px; margin:0; } .feedback small { color:var(--soft); }
 .feedback textarea { width:100%; padding:10px 12px; resize:vertical; border:1px solid rgba(255,255,255,.45); border-radius:6px; background:rgba(0,0,0,.25); color:#fff; font:16px/1.5 Inter,sans-serif; } .feedback-actions { display:flex; gap:10px; } .feedback .btn { margin:0; }
+.dash.single { grid-template-columns:minmax(0,1fr); }
+.try { display: grid; justify-items: center; gap: 10px; margin: 0 0 24px; }
+.try small { opacity: .85; }
 .notice { display:grid; justify-items:center; gap:18px; padding:64px 20px; text-align:center; }
 
 @media (max-width:1000px) { .titled { flex-wrap:wrap; } }

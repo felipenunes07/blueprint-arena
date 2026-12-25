@@ -33,7 +33,17 @@ Onde mudar: nome em `src/ui.tsx` (`BRAND`) e `index.html`, problemas em `src/sha
 - Para voltar uma cópia, pare o site e rode `npm run restore -- backups/arquivo.db`. O banco atual é guardado antes, e
   todos precisam entrar de novo.
 
-## Publicar
+## Demonstração na Vercel (sem login)
+
+A versão de demonstração não tem servidor nem contas: os desenhos ficam no navegador de cada pessoa.
+
+1. Em vercel.com, escolha **Add New > Project** e importe o repositório `blueprint-arena`.
+2. Não mude nada: o `vercel.json` já traz as configurações. Clique em **Deploy**.
+3. Para mandar a alguém, use o endereço com `/try` no fim, que abre direto um desenho pronto.
+
+Para testar antes: `npm run build:demo` e `npx vite preview --outDir dist-demo`.
+
+## Publicar a versão com contas
 
 O site precisa de uma hospedagem que rode Node 24 o tempo todo, tenha **disco permanente** e cuide do HTTPS na frente dele.
 Hospedagem só de páginas ou de funções (sem disco) não serve, porque as contas e os desenhos ficam em um arquivo.

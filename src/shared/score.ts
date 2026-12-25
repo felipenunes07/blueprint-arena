@@ -6,6 +6,7 @@ export type Graph = {
   nodes: { id: string; type: ComponentType; x: number; y: number; replicas: number; note: string }[];
   edges: { source: string; target: string }[];
 };
+export const startingGraph = (): Graph => ({ nodes: [{ id: "n1", type: "client", x: 80, y: 160, replicas: 1, note: "" }], edges: [] });
 export type Result = { score: number; checks: { label: string; hint: string; passed: boolean }[] };
 
 export function connects(graph: Graph, check: Pick<Check, "from" | "to">): boolean {

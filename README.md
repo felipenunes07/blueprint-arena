@@ -32,14 +32,19 @@ Open http://localhost:5180 and create an account. Any email works, because nothi
 
 `npm test` runs the tests.
 
+### Demo without accounts
+
+`npm run build:demo` builds a static version into `dist-demo`. It has no server or sign-in, and designs stay in the visitor's browser. `/try` opens a finished drawing right away. [`vercel.json`](vercel.json) is set up to publish this version on Vercel.
+
 ## How it works
 
 **Stack:** React 19, TypeScript, Vite and React Flow. The server uses only Node's built-in modules, including its SQLite.
 
 - **The simulation is a pure function.** [`simulate()`](src/shared/simulate.ts) takes the drawing, the settings and the previous second, and returns the next one. It has no timers or UI in it, so tests can run it directly.
 - **Every sample solution is tested.** The tests check that all 80 score 100 and handle their problem's load, so a change to the simulation can't quietly make a problem unsolvable.
-- **The server sets the score.** Browser and server share the same rules in [`src/shared`](src/shared), but the saved score is always worked out on the server.
+- **The server sets the score.** Browser and server share the same rules in [`src/shared`](src/shared), but with accounts, the saved score is always worked out on the server.
 - **The Mermaid reader is hand-written.** [`mermaid.ts`](src/shared/mermaid.ts) reads the flowchart syntax the canvas needs and maps names like "Redis" or "Postgres" to components.
+- **The demo swaps one file.** [`demo.ts`](src/demo.ts) answers the same requests as the server from the browser's storage, so the screens are shared.
 - **Accounts are built in.** Passwords are hashed with scrypt, and session tokens are stored only as hashes.
 
 ## Limits

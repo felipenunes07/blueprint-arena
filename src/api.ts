@@ -1,6 +1,11 @@
 import { createContext, useContext } from "react";
+import { createDemo } from "./demo.ts";
+
+/** The demo has no server and no accounts. It's built with `npm run build:demo`. */
+export const DEMO = import.meta.env.MODE === "demo";
 
 export async function api<T>(method: string, path: string, body?: unknown): Promise<T> {
+  if (DEMO) return createDemo(localStorage)(method, path, body) as T;
   let res: Response;
   try {
     res = await fetch(`/api${path}`, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
